@@ -94,20 +94,20 @@
       <p class="subtitle">《廢鐵戰車》Scrap Garage · Android application ID: com.scrapgarage.tank</p>
       <div class="status" aria-label="Current data practices">
         <div><strong>自願式獎勵廣告</strong><span>Optional rewarded ads</span></div>
-        <div><strong>無分析追蹤</strong><span>No analytics or tracking</span></div>
+        <div><strong>無獨立分析 SDK</strong><span>No standalone analytics SDK</span></div>
         <div><strong>Google Play 付款</strong><span>Google Play Billing</span></div>
       </div>
     </header>
 
     <article id="zh-TW" lang="zh-Hant">
       <h2>繁體中文</h2>
-      <p class="summary">《廢鐵戰車》使用 Firebase 匿名驗證保存雲端進度，並提供玩家主動選擇的 AdMob 獎勵廣告及 Google Play 一次性購買。廣告不會自動插播；未觀看廣告仍可正常遊玩。</p>
+      <p class="summary">《廢鐵戰車》使用 Firebase 驗證保存雲端進度。玩家可以保持訪客模式，或主動連結 Google 帳號以便跨裝置復原；綁定並非遊玩必要條件。遊戲另提供玩家主動選擇的 AdMob 獎勵廣告及 Google Play 一次性購買，廣告不會自動插播。</p>
 
       <h3>1. 適用範圍與開發者</h3>
       <p>本政策適用於 Android 遊戲《廢鐵戰車》（英文名稱：Scrap Garage），由 DeifiedXE 開發及發布。隱私相關問題可寄至 <a href="mailto:zxc123456151@gmail.com">zxc123456151@gmail.com</a>。</p>
 
-      <h3>2. 本應用程式不收集的資料</h3>
-      <p>目前版本不要求姓名、電子郵件、電話號碼、聯絡人、相片、麥克風、相機或精確位置。付款由 Google Play 直接處理，本應用程式不會取得信用卡號或完整付款方式。Firebase 會建立匿名使用者識別碼；Google Mobile Ads SDK 可能處理 IP 位址（可推估概略位置）、廣告 ID／App Set ID 等裝置識別碼、應用程式與廣告互動，以及診斷資料。</p>
+      <h3>2. 本應用程式處理的資料</h3>
+      <p>訪客模式不要求姓名或電子郵件。Firebase 會建立匿名使用者識別碼；若玩家主動選擇連結 Google 帳號，Firebase Authentication 與 Google 登入服務會處理 Google 帳號識別碼、電子郵件地址，以及帳號提供的顯示名稱或個人資料相片（如有），用途限於登入、帳號管理、雲端存檔復原與安全防護。遊戲不要求電話號碼、聯絡人、相片檔案、麥克風、相機或精確位置。付款由 Google Play 直接處理，本應用程式不會取得信用卡號或完整付款方式。Google Mobile Ads SDK 可能處理 IP 位址（可推估概略位置）、廣告 ID／App Set ID 等裝置識別碼、應用程式與廣告互動，以及診斷資料。</p>
 
       <h3>3. 本機與雲端儲存的遊戲資料</h3>
       <p>為了保存、備份及復原遊戲進度，應用程式會使用 WebView 的 localStorage 在裝置內保存資料，並在網路可用時將相同的完整遊戲存檔同步至 Firebase Cloud Firestore。存檔包含：</p>
@@ -118,16 +118,16 @@
         <li>音量、震動、靈敏度、瞄準輔助、減少動態效果等設定；</li>
         <li>存檔與燃料恢復所需的本機時間戳記。</li>
       </ul>
-      <p>雲端存檔會連結至 Firebase 匿名使用者識別碼，並包含同步版本、裝置安裝識別碼及更新時間；不包含玩家姓名或電子郵件。應用程式已關閉 Android 系統備份，WebView 的一般網路載入仍保持封鎖，雲端同步由 Android 原生 Firebase SDK 處理。</p>
+      <p>雲端存檔會連結至 Firebase 使用者識別碼，並包含同步版本、裝置安裝識別碼及更新時間。訪客帳號不含姓名或電子郵件；主動連結 Google 後，Firebase 帳號會另保存上述 Google 帳號資料。應用程式已關閉 Android 系統備份，WebView 的一般網路載入仍保持封鎖，登入與雲端同步由 Android 原生 SDK 處理。</p>
 
       <h3>4. 權限</h3>
       <p>應用程式宣告震動權限（VIBRATE），用於可關閉的觸覺回饋；網際網路權限（INTERNET）供 Firebase、獎勵廣告及 Google Play 服務使用；Google Play Billing 權限用於一次性數位商品；廣告 ID 權限可能由 AdMob 用於廣告、成效衡量及防止詐欺。玩家可在 Android 系統設定重設或刪除廣告 ID。</p>
 
       <h3>5. 第三方 SDK、廣告與分析</h3>
-      <p>目前版本整合 Firebase Authentication、Cloud Firestore、Cloud Functions、Google Mobile Ads（AdMob）、User Messaging Platform（UMP）與 Google Play Billing。AdMob 只在玩家按下獎勵按鈕後顯示全螢幕獎勵廣告，並可能基於廣告投放、分析與防止詐欺而收集及分享上述技術資料；資料傳輸會加密。UMP 會在適用地區顯示同意或隱私選項。Google Play Billing 會回傳商品、購買狀態及購買權杖，以便發放與恢復內容。本遊戲沒有整合獨立分析、歸因或 Crashlytics SDK。</p>
+      <p>目前版本整合 Firebase Authentication、Cloud Firestore、Cloud Functions、Google Identity Services、Google Mobile Ads（AdMob）、User Messaging Platform（UMP）與 Google Play Billing。Google 登入只會在玩家主動按下連結按鈕後開啟。AdMob 只在玩家按下獎勵按鈕後顯示全螢幕獎勵廣告，並可能基於廣告投放、分析與防止詐欺而收集及分享上述技術資料；資料傳輸會加密。UMP 會在適用地區顯示同意或隱私選項。Google Play Billing 會回傳商品、購買狀態及購買權杖，以便發放與恢復內容。本遊戲沒有整合獨立分析、歸因或 Crashlytics SDK。</p>
 
       <h3>6. 保存與刪除</h3>
-      <p>本機資料會保留到玩家重設進度、清除應用程式資料或解除安裝為止。雲端存檔與 Firebase 匿名帳號會保留，以便復原進度；玩家可依照<a href="delete-data.html">資料刪除說明</a>提出刪除要求。Google Play 的購買紀錄及 AdMob 資料由 Google 依其政策保存；已購買的一次性商品可透過「恢復購買」重新確認。</p>
+      <p>本機資料會保留到玩家重設進度、清除應用程式資料或解除安裝為止。Firebase 帳號與雲端存檔會保留，以便復原進度。玩家可在遊戲「設定 → 帳號與雲端存檔」直接刪除 Firebase 帳號、雲端存檔與本機進度，也可依照<a href="delete-data.html">資料刪除說明</a>提出要求。此操作不會刪除玩家的 Google 帳號。Google Play 的購買紀錄及 AdMob 資料由 Google 依其政策保存。</p>
 
       <h3>7. 公開政策頁面的託管</h3>
       <p>本政策的公開網頁版本由 GitHub Pages 託管。當使用瀏覽器造訪該公開頁面時，託管服務商 GitHub 可能依其<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">一般隱私聲明</a>處理必要的連線與網站紀錄。這不會發生在離線遊戲過程中。</p>
@@ -140,13 +140,13 @@
 
     <article id="en" lang="en">
       <h2>English</h2>
-      <p class="summary">Scrap Garage uses Firebase Anonymous Authentication for cloud progress, player-initiated AdMob rewarded ads, and a Google Play one-time purchase. Ads are never shown automatically, and watching an ad is not required to play.</p>
+      <p class="summary">Scrap Garage uses Firebase Authentication for cloud progress. Players may remain guests or voluntarily link a Google account for cross-device recovery; linking is not required to play. The game also offers player-initiated AdMob rewarded ads and a Google Play one-time purchase. Ads are never shown automatically.</p>
 
       <h3>1. Scope and developer</h3>
       <p>This policy applies to Scrap Garage (Chinese title: 廢鐵戰車), developed and published by DeifiedXE. Privacy inquiries may be sent to <a href="mailto:zxc123456151@gmail.com">zxc123456151@gmail.com</a>.</p>
 
-      <h3>2. Data the application does not collect</h3>
-      <p>The current version does not request names, email addresses, telephone numbers, contacts, photos, microphone or camera access, or precise location. Google Play processes payments directly; the application does not receive card numbers or complete payment-method details. Firebase creates an anonymous user identifier. The Google Mobile Ads SDK may process IP address (which can estimate general location), Advertising ID/App Set ID and other device identifiers, app and ad interactions, and diagnostic data.</p>
+      <h3>2. Data processed by the application</h3>
+      <p>Guest mode does not request a name or email address. Firebase creates an anonymous user identifier. If a player voluntarily links Google, Firebase Authentication and Google sign-in services process the Google account identifier, email address, and any display name or profile photo supplied by that account for sign-in, account management, cloud-save recovery, and security. The game does not request telephone numbers, contacts, photo files, microphone or camera access, or precise location. Google Play processes payments directly; the application does not receive card numbers or complete payment-method details. The Google Mobile Ads SDK may process IP address (which can estimate general location), Advertising ID/App Set ID and other device identifiers, app and ad interactions, and diagnostic data.</p>
 
       <h3>3. Game data stored locally and in the cloud</h3>
       <p>To save, back up, and restore progress, the application uses WebView localStorage on the device and synchronizes the same complete game save to Firebase Cloud Firestore when a network connection is available. The save contains:</p>
@@ -157,16 +157,16 @@
         <li>volume, vibration, sensitivity, aim-assist, and reduced-motion settings; and</li>
         <li>local timestamps required for saving and fuel recovery.</li>
       </ul>
-      <p>The cloud save is associated with the Firebase anonymous user identifier and includes a synchronization revision, an installation identifier, and update timestamps. It does not contain the player's name or email address. Android system backup is disabled, ordinary WebView network loading remains blocked, and synchronization is performed by the native Android Firebase SDK.</p>
+      <p>The cloud save is associated with a Firebase user identifier and includes a synchronization revision, installation identifier, and update timestamps. Guest accounts do not contain a name or email; after voluntary Google linking, the Firebase account also retains the Google account data described above. Android system backup is disabled, ordinary WebView network loading remains blocked, and sign-in and synchronization are performed by native Android SDKs.</p>
 
       <h3>4. Permission</h3>
       <p>The application declares VIBRATE for optional haptic feedback; INTERNET for Firebase, rewarded advertising, and Google Play services; Google Play Billing for a one-time digital product; and Advertising ID access that AdMob may use for advertising, measurement, and fraud prevention. Users can reset or delete the Advertising ID in Android settings.</p>
 
       <h3>5. Third-party SDKs, advertising, and analytics</h3>
-      <p>The current version integrates Firebase Authentication, Cloud Firestore, Cloud Functions, Google Mobile Ads (AdMob), User Messaging Platform (UMP), and Google Play Billing. AdMob shows full-screen rewarded ads only after the player selects a reward and may collect and share the technical data described above for advertising, analytics, and fraud prevention; data is encrypted in transit. UMP displays consent or privacy choices where applicable. Google Play Billing returns product information, purchase status, and a purchase token so content can be granted and restored. The game does not integrate a separate analytics, attribution, or Crashlytics SDK.</p>
+      <p>The current version integrates Firebase Authentication, Cloud Firestore, Cloud Functions, Google Identity Services, Google Mobile Ads (AdMob), User Messaging Platform (UMP), and Google Play Billing. Google sign-in opens only after the player selects the link-account action. AdMob shows full-screen rewarded ads only after the player selects a reward and may collect and share the technical data described above for advertising, analytics, and fraud prevention; data is encrypted in transit. UMP displays consent or privacy choices where applicable. Google Play Billing returns product information, purchase status, and a purchase token so content can be granted and restored. The game does not integrate a separate analytics, attribution, or Crashlytics SDK.</p>
 
       <h3>6. Retention and deletion</h3>
-      <p>Local data remains until the player resets progress, clears application storage, or uninstalls the application. Cloud saves and the Firebase anonymous account are retained so progress can be recovered. Players may follow the <a href="delete-data.html#en">data deletion instructions</a> to request deletion. Google retains Play purchase records and AdMob data under its policies. A previously purchased one-time product can be confirmed again through Restore purchases.</p>
+      <p>Local game data remains until the player resets progress, clears application storage, or uninstalls. The Firebase account and cloud save are retained for recovery. Players can delete the Firebase account, cloud save, and local progress in Settings → Account &amp; Cloud Save, or follow the <a href="delete-data.html#en">data deletion instructions</a>. This does not delete the player's Google account. Google retains Play purchase records and AdMob data under Google's policies.</p>
 
       <h3>7. Hosting of the public policy page</h3>
       <p>The public web copy of this policy is hosted by GitHub Pages. When the public page is visited in a browser, GitHub may process necessary connection and website-log information under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub General Privacy Statement</a>. This does not occur during offline gameplay.</p>
